@@ -1,0 +1,128 @@
+{
+    "training.background": {
+        "sounds": [
+            {
+                "name": "storytime:training/background",
+                "stream": true
+            }
+        ]
+    },
+    "ambient.inner": {
+        "sounds": [
+            {
+                "name": "storytime:ambient/inner",
+                "stream": true,
+                "volume": 1.0
+            }
+        ]
+    },
+    "ambient.outer": {
+        "sounds": [
+            {
+                "name": "storytime:ambient/outer",
+                "stream": true,
+                "volume": 1.0
+            }
+        ]
+    },
+    "ambient.border": {
+        "sounds": [
+            {
+                "name": "storytime:ambient/border",
+                "stream": true,
+                "volume": 1.0
+            }
+        ]
+    },
+    "ambient.bunker": {
+        "sounds": [
+            {
+                "name": "storytime:ambient/bunker",
+                "stream": true,
+                "volume": 1.0
+            }
+        ]
+    },
+    "ambient.corridor": {
+        "sounds": [
+            {
+                "name": "storytime:ambient/corridor",
+                "stream": true,
+                "volume": 1.0
+            }
+        ]
+    },
+    "ambient.portal": {
+        "sounds": [
+            {
+                "name": "storytime:ambient/portal",
+                "stream": true,
+                "volume": 1.0
+            }
+        ]
+    },
+    "puzzle.tone.leaf": {
+        "sounds": [
+            {
+                "name": "storytime:puzzle/tone_leaf",
+                "volume": 1.0
+            }
+        ]
+    },
+    "puzzle.tone.wave": {
+        "sounds": [
+            {
+                "name": "storytime:puzzle/tone_wave",
+                "volume": 1.0
+            }
+        ]
+    },
+    "puzzle.tone.flame": {
+        "sounds": [
+            {
+                "name": "storytime:puzzle/tone_flame",
+                "volume": 1.0
+            }
+        ]
+    },
+    "puzzle.fail": {
+        "sounds": [
+            {
+                "name": "storytime:puzzle/fail",
+                "volume": 1.0
+            }
+        ]
+    },
+    "puzzle.success": {
+        "sounds": [
+            {
+                "name": "storytime:puzzle/success",
+                "volume": 1.0
+            }
+        ]
+    },
+    "puzzle.door_open": {
+        "sounds": [
+            {
+                "name": "storytime:puzzle/door_open",
+                "volume": 1.0
+            }
+        ]
+    },
+    "npc.orin_whisper": {
+        "sounds": [
+            {
+                "name": "storytime:npc/orin_whisper",
+                "volume": 1.0
+            }
+        ]
+    },
+    "npc.projectramen.skinniest_jackson": {
+        "sounds": [
+            {
+                "name": "storytime:npc/skinniest_jackson",
+                "volume": 1.0
+            }
+        ]
+    }
+}

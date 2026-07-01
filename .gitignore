@@ -1,0 +1,23 @@
+# Gradle
+build/
+.gradle/
+*.jar
+!gradle/wrapper/gradle-wrapper.jar
+
+# Environment
+.env
+.env.*
+!.env.example
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Editor
+.vscode/
+.idea/
+*.iml
+
+# Ralph planning artifacts
+specs/
+IMPLEMENTATION_PLAN.md

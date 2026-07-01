@@ -1,0 +1,540 @@
+settings:
+  lobby-world: lobby
+  dialogue-prefix-color: GOLD
+zones:
+  inner:
+    world: lobby
+    min-x: 22
+    min-y: 0
+    min-z: 25
+    max-x: -23
+    max-y: 7
+    max-z: -25
+    ambient-sound: storytime:ambient.inner
+    ambient-volume: 0.1
+    ambient-pitch: 1.0
+    ambient-duration-ticks: 1547
+  outer:
+    world: lobby
+    min-x: 47
+    min-y: 3
+    min-z: -61
+    max-x: -46
+    max-y: 26
+    max-z: 59
+    ambient-sound: storytime:ambient.outer
+    ambient-volume: 0.18
+    ambient-pitch: 0.95
+    ambient-duration-ticks: 1047
+  border:
+    world: lobby
+    min-x: -61
+    min-y: 27
+    min-z: 95
+    max-x: 86
+    max-y: 66
+    max-z: -90
+    ambient-sound: storytime:ambient.border
+    ambient-volume: 0.25
+    ambient-pitch: 0.9
+    ambient-duration-ticks: 6207
+  bunker:
+    world: lobby
+    min-x: -26
+    min-y: -22
+    min-z: 30
+    max-x: 22
+    max-y: -5
+    max-z: -5
+    ambient-sound: storytime:ambient.bunker
+    ambient-volume: 0.25
+    ambient-pitch: 1.0
+    ambient-duration-ticks: 2091
+  corridor:
+    world: lobby
+    min-x: 0
+    min-y: -22
+    min-z: 31
+    max-x: -4
+    max-y: -18
+    max-z: 43
+    ambient-sound: storytime:ambient.corridor
+    ambient-volume: 0.3
+    ambient-pitch: 1.1
+    ambient-duration-ticks: 295
+  portal:
+    world: lobby
+    min-x: 9
+    min-y: -30
+    min-z: 145
+    max-x: -52
+    max-y: 20
+    max-z: 182
+    ambient-sound: storytime:ambient.portal
+    ambient-volume: 0.4
+    ambient-pitch: 1.0
+    ambient-duration-ticks: 525
+activation-panel:
+  world: lobby
+  # Correct order: VOSS_LEAF (slot 1) → PARK_WAVE (slot 2) → REYES_FLAME (slot 3)
+  # Right-click the north face of each pedestal block while holding the clue item.
+  slots:
+    1:
+      location:
+      - -1
+      - -19
+      - 29
+      accepts-item: VOSS_LEAF
+      tone-sound: storytime:puzzle.tone.leaf
+      label: I — Growth
+    2:
+      location:
+      - -2
+      - -19
+      - 29
+      accepts-item: PARK_WAVE
+      tone-sound: storytime:puzzle.tone.wave
+      label: II — Flow
+    3:
+      location:
+      - -3
+      - -19
+      - 29
+      accepts-item: REYES_FLAME
+      tone-sound: storytime:puzzle.tone.flame
+      label: III — Fire
+  fail-sound: storytime:puzzle.fail
+  success-sound: storytime:puzzle.success
+  door-sound: storytime:puzzle.door_open
+  door-facing: NORTH
+  door-location:
+  - -2
+  - -21
+  - 29
+breakable-blocks:
+  truck-rubble:
+    world: lobby
+    location:
+    - 0.5
+    - 64.0
+    - 0.5
+    block: GRAVEL
+    requires-tool: EDEN_SHOVEL
+    hidden-when-received: REYES_DOGTAG
+    sound: storytime:interaction.dig
+    one-shot: true
+loot-chests:
+  truck-chest:
+    world: lobby
+    location:
+    - 0.5
+    - 63.0
+    - 0.5
+    gives-item: REYES_DOGTAG
+    sound: storytime:interaction.dogtag
+  park-tower-chest:
+    world: lobby
+    location:
+    - 0.5
+    - 64.0
+    - 0.5
+    gives-item: PARK_WAVE
+    sound: storytime:interaction.pickup
+reset-blocks:
+  tower-cobble:
+    world: lobby
+    from:
+    - 2
+    - 30
+    - 61
+    to:
+    - 8
+    - 36
+    - 61
+    material: COBBLESTONE
+bunker-entrance:
+  world: lobby
+  x: 0.5
+  y: 64.0
+  z: 0.5
+  sound: storytime:puzzle.door_open
+
+st-eden-pack:
+  url: "http://127.0.0.1:8123/st-eden-pack.zip"
+  hash: "c4aac69f59a30f898f3bcbacf328ddbbaafa3114"
+
+portal-trigger:
+  world: lobby
+  min-x: 0
+  max-x: 0
+  min-y: 0
+  max-y: 0
+  min-z: 0
+  max-z: 0
+
+survival-destination:
+  world: world
+  x: 176.5
+  y: 63.0
+  z: -112.5
+  yaw: 0.0
+  pitch: 0.0
+npc-highlights:
+  # When player has the dog tag, blink KingTutan so they know to go trade it.
+  - npc: cj
+    condition: has-received-item:REYES_DOGTAG
+    stop-condition: has-clue:reyes
+  # When player is near the truck but hasn't received the shovel yet, blink LavenderMadder.
+  - npc: annika
+    near-target: truck
+    near-radius: 20.0
+    missing-item: EDEN_SHOVEL
+    chat-message: "A faint light blinks somewhere in the distance."
+  # When player is near the south border but hasn't received the pickaxe yet, blink TheyCallMeSu.
+  - npc: denmar
+    near-target: border-tower
+    near-radius: 30.0
+    missing-item: EDEN_PICKAXE
+    chat-message: "A faint light blinks somewhere in the distance."
+compass-targets:
+  nirav:
+    order: 1
+    label: Find Niravanaaa
+    hint: I should go talk to Niravanaaa...
+    condition: has-received-item:EDEN_COMPASS
+    world: lobby
+    x: 0.5
+    y: 64.0
+    z: 0.5
+  nayemah:
+    order: 2
+    label: Find the archivist
+    hint: I should go find LeafyNemiBih...
+    condition: npc-stage:nayemah:1
+    world: lobby
+    x: 0.5
+    y: 64.0
+    z: 0.5
+  kiara:
+    order: 3
+    label: The graveyard
+    hint: I should go talk to Hyperfoxk...
+    condition: has-clue:voss
+    world: lobby
+    x: 0.5
+    y: 64.0
+    z: 0.5
+  truck:
+    order: 4
+    label: Outer road — truck bed
+    hint: There's a truck by the church wall I should check...
+    condition: has-received-item:REYES_DOGTAG
+    world: lobby
+    x: 0.5
+    y: 64.0
+    z: 0.5
+  cj:
+    order: 5
+    label: Trade the dog tag with CJ
+    hint: I should find KingTutan and trade this dog tag...
+    condition: has-clue:reyes
+    world: lobby
+    x: 0.5
+    y: 64.0
+    z: 0.5
+  border-tower:
+    order: 6
+    label: South border tower
+    hint: I should head to the south border tower...
+    condition: has-clue:park
+    world: lobby
+    x: 0.5
+    y: 64.0
+    z: 0.5
+  panel:
+    order: 7
+    label: Activation panel
+    hint: I should head to the activation panel in the bunker...
+    condition: portal-unlocked
+    world: lobby
+    x: 0.5
+    y: 64.0
+    z: 0.5
+npcs:
+  nirav:
+    world: lobby
+    x: 0.5
+    y: 64.0
+    z: 0.5
+    yaw: 180.0
+    display-name: Niravanaaa
+    name-color: GOLD
+    skin-name: Niravanaaa
+    skin-value: ewogICJ0aW1lc3RhbXAiIDogMTc3ODgxOTA3MjAzOSwKICAicHJvZmlsZUlkIiA6ICI0NzQ5MmVkYTQwNDc0MjY4OGIzMGQ5MzQ0YTg0MjZlZiIsCiAgInByb2ZpbGVOYW1lIiA6ICJOaXJhdmFuYWFhIiwKICAic2lnbmF0dXJlUmVxdWlyZWQiIDogdHJ1ZSwKICAidGV4dHVyZXMiIDogewogICAgIlNLSU4iIDogewogICAgICAidXJsIiA6ICJodHRwOi8vdGV4dHVyZXMubWluZWNyYWZ0Lm5ldC90ZXh0dXJlLzcyNWY4ZTU1YTA0ZWE2Y2ZhZjc5YzA4Y2Q2ZDNmZWVmZDA1ODk1MzA5OGJjYjIxOGQxZDliNGI3YzkxNWI2ZDMiCiAgICB9LAogICAgIkNBUEUiIDogewogICAgICAidXJsIiA6ICJodHRwOi8vdGV4dHVyZXMubWluZWNyYWZ0Lm5ldC90ZXh0dXJlL2NkOWQ4MmFiMTdmZDkyMDIyZGJkNGE4NmNkZTRjMzgyYTc1NDBlMTE3ZmFlN2I5YTI4NTM2NTg1MDVhODA2MjUiCiAgICB9CiAgfQp9
+    skin-signature: sNBCly6CPY3bDS1juZZBfoUWaTLqFJKT5SqyDXIZjko+Q8D84x2aZawcFNXea7UxT+VKxp7DPb2rCSfCA69BnKhHq/yxSYdUI8+6PtmwCF/htUhgtyKrD7Tpir2KrojOYAO+hy4t0PmHRf30IrfxF4zRLw3Y+gYKpODGSinCVu1cqRdWa2WtSiuhTVawgGIs46qtoBhBcqZuTbu058g6zoChk+RbVl991QEBXLzmSRpIWpXXgvHRnR5bASjKGtP5crdjt0eurX2ltsgyeFJEVm6EeDNZADTHKpwny/hvKH3773iXw0wTYSUqh2Nglwc6QBA/kGe6BJSWO9QDHYPNIIEs6a9ZjpG4ouqhYbknil/bHfyw9CDTHD4ZKi6FH+9VwHSGZqtypRkESJQeltprRf9fDisLqBgyPI1/2dkfrVwH8TJxtJNW/yjdJ8JS0C4YfV2YkE0vUGHrdOb+jyaAIysRbPOcd0Bq6rCgI28Y1iYxwzxBsLFvDV70H31zlA4mDCj+HKzttCyiQQunECa0a1kM/lanva5EZEE80xO4o1/euPvossru3b1yc1pZxLNYIC0+eXkQsnWWl8ExMG0bmN5gADWaLwx5Bz7KFPvoruT4CWCqrZzn0q3zGz536CX89R7nvwabIkiQpBuwMdVVaGyC3/HFQmQ0qnuxKCRVvTE=
+    stages:
+    - lines:
+      - You actually found us. Good. I wasn't sure. Honestly, I wasn't sure anyone
+        else was going to show up.
+      - We've been out here long enough to know there's something worth figuring out.
+        The people before us left things behind. Tools, notes, bits of whatever they
+        were building. We just couldn't get to all of it.
+      - Take this. The compass will pull you toward whatever's still out there and
+        unaccounted for.
+      - Come back when you've seen something. Even if you don't know what it means
+        yet.
+      gives-item: EDEN_COMPASS
+      line-delay-ticks: 70
+    - lines:
+      - Project EDEN. That's what they called it. The group who set all this up before
+        we got here.
+      - We found most of the sites, got close to a few of the pieces. But the sequence
+        they designed, the way it all fits together... we kept running into the same
+        wall.
+      - Whatever order it goes in isn't written anywhere we could reach. The graveyard's
+        where I'd start. Talk to Hyperfoxk, she's spent more time out there than anyone.
+      line-delay-ticks: 70
+    exchanges: []
+  nayemah:
+    world: lobby
+    x: 2.5
+    y: 64.0
+    z: 0.5
+    yaw: 90.0
+    display-name: LeafyNemiBih
+    name-color: YELLOW
+    skin-name: LeafyNemiBih
+    skin-value: ewogICJ0aW1lc3RhbXAiIDogMTc3ODgxOTA4OTM0MywKICAicHJvZmlsZUlkIiA6ICI2ODBkNGM4NjZkYWU0ZTVjYWM1NmQ1NTFiODQ4YzE3NiIsCiAgInByb2ZpbGVOYW1lIiA6ICJMZWFmeU5lbWlCaWgiLAogICJzaWduYXR1cmVSZXF1aXJlZCIgOiB0cnVlLAogICJ0ZXh0dXJlcyIgOiB7CiAgICAiU0tJTiIgOiB7CiAgICAgICJ1cmwiIDogImh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvODcyNTA0YjQ2ZWFmOTA4MmVlM2ZiNzM0OGYxYTJlNGU3ODY4Y2EwNTQyMTFjZGY1ZTc3N2M4YjdjOTM1Yzk2ZCIsCiAgICAgICJtZXRhZGF0YSIgOiB7CiAgICAgICAgIm1vZGVsIiA6ICJzbGltIgogICAgICB9CiAgICB9LAogICAgIkNBUEUiIDogewogICAgICAidXJsIiA6ICJodHRwOi8vdGV4dHVyZXMubWluZWNyYWZ0Lm5ldC90ZXh0dXJlLzIzNDBjMGUwM2RkMjRhMTFiMTVhOGIzM2MyYTdlOWUzMmFiYjIwNTFiMjQ4MWQwYmE3ZGVmZDYzNWNhN2E5MzMiCiAgICB9CiAgfQp9
+    skin-signature: ZzSQstYWhdXIMf8XSA4KDsgOj9GN8XR+ubF1/iZ8Oo1mnhsuqUeqXAANcUgiQyb/Z1xeL+CnAmcmSRiO5Zr4jQb/4VUWjvIFzCzgXgFHTx9iNlCxb+fxbBxcjhUzgcrYDYC4mccD+RhPPElUyuSlhbS3jNuSrmmrO/GbMALL6e1czBAefxJgqWSb4dKeY/z08eOIGhGoGJ4sOwwpoLC6H4azFaQlvpn2aYtBnXskmzOOCcNUWn+VgycFOGDX8+wzTOAWXdhCGNZ0hqYybxPOFYq+FY1qqQbBK8iTZt7rBKMg8vv/OrpXC1pYwLTx+K8pgbq+oTsQh1S1yzTG+jnyMxDZi1EHvNG/RmRL5viPgIHGE8RbBvWIbNuSUWy07wfIamGMP0lOQMjGLW/LSY2F6uojYSTOUBnGwhbmYnI4JEtzk5kOn1xtCXXAtC/B5h9w4h7lDw8J8wvqI2PSS2INva4WbPtZzRKSRpft7bmHkVp2yGyVnZcFwgdQ4yUcSqUBqYdnmUsEhUtJtF/dJCwoxqe/NUDYrjOf2aN3Quo6UBcEZ7osXFv2jEyQ3JScoRTa2iL+jsudbXI4FaxTgQEcCn9OejvI6iwfa2m+Xg4Phe6zv1gGa6U6JmSQudbzluz3ejV/02iaFtPBitWGMf7ADB0QOH2QJQRCtmsgY+gv62E=
+    stages:
+    - lines:
+      - Oh, right, you're new. Sorry, I've been trying to cross-reference these notes
+        and I keep losing the thread. Anyway. Welcome.
+      - I document things. Everything we've found about whoever was here before us,
+        all four researchers, all four sites, the whole activation system. It's a
+        lot. The archive is messy but it's complete, I think. Mostly.
+      - Here, just take it. Faster than me walking you through it right now, and I've
+        explained it enough times that I'm starting to doubt my own summaries.
+      gives-item: STORYTIME_ARCHIVE
+      line-delay-ticks: 65
+    - lines:
+      - Three of the sites are reachable, the graveyard, the outer road, the border
+        tower. The fourth is in the bunker, behind a door we've never managed to open.
+      - Orin's lab is on the other side. He was the physicist, the one who designed
+        the system. Every reference we've found to the sequence order points back
+        to him.
+      - His notes are the one thing we don't have. Which is... yeah. I know. It's
+        the thing that unlocks everything else.
+      line-delay-ticks: 65
+    exchanges: []
+  kiara:
+    world: lobby
+    x: 4.5
+    y: 64.0
+    z: 0.5
+    yaw: 0.0
+    display-name: Hyperfoxk
+    name-color: LIGHT_PURPLE
+    skin-name: Hyperfoxk
+    skin-value: ewogICJ0aW1lc3RhbXAiIDogMTc3ODgxOTExODEyOCwKICAicHJvZmlsZUlkIiA6ICI3NWYwZTFlN2U0NGI0ZmY3OWJlNzc5YjgxNDNjOWRjNiIsCiAgInByb2ZpbGVOYW1lIiA6ICJIeXBlcmZveGsiLAogICJzaWduYXR1cmVSZXF1aXJlZCIgOiB0cnVlLAogICJ0ZXh0dXJlcyIgOiB7CiAgICAiU0tJTiIgOiB7CiAgICAgICJ1cmwiIDogImh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvNGIwMjg3MDVkYTUzMjNiYWFmOGIxYjhkMGJiYTUwZGYzOWU2MjUwY2Q2NWY4ZjhlYjE2NmU3NWZiOTBjODk1MyIKICAgIH0sCiAgICAiQ0FQRSIgOiB7CiAgICAgICJ1cmwiIDogImh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvMjM0MGMwZTAzZGQyNGExMWIxNWE4YjMzYzJhN2U5ZTMyYWJiMjA1MWIyNDgxZDBiYTdkZWZkNjM1Y2E3YTkzMyIKICAgIH0KICB9Cn0=
+    skin-signature: kQUyhWinn9GYR02JgrXh00URv3sPPAWl1zKxHc0tsbhnwERQk2sk2s4uDPl6oWQxsPbYZ3+NRkiTQsMKy6atlBzK4z27GYQAXzpeXNoMpidOy7J/TSrRaLk4tz7Dg9PqYbzkGZO/i9GlQXL/1yuHd5ThYBREoW4gu2J1sfqoBZTLXvf2/w3L0l9JzIMCKTIUCJeWJpfCvvyiYDYSq/KU9PrtASNG/7LlECfPcGZ9rRW8CNrbU6diRQghVJ+kuMjfC9obLrkr12aeBV053OA0skCtAbbWGXX1bdioGy1VXa5zxfbZo7DT0zcLuWoNfoqSzQrxvCtDR+TXw3IliJbmgJkpZBLSwW+M/wadEr0HqMgeKKyJmNkyeOEnuRU8HmP3mz2sqLjOt70k9GJvRTgndrPVE81icFi/MuC5WzIKfz/ExSZ5O51JLhj6LfyXI8S7bgQJTfA9K6d8PxpAl0FAo1LETvc7xVyhS5+H8aUKCnRmctr7PLML+zlUAf9wmelP8nXSXuubQhvU07n75jkh9f8HUlogfdoW62RqW1G1+HAmDvOcgpsDa0icDPPgTM4chfEiJnaVVocsxJul/nSdrqY4fOJUQeuLqHD/ELLGHRcN/BwypCaw0JqHLsqYiqzfjIJ1oATl/WBNJMq6I5OOfODzAwN3RQTu2Z14tyI7bXk=
+    stages:
+    - lines:
+      - I come here most mornings. There's something about graves, they make you feel
+        less alone, which I know sounds like it should work the other way round.
+      - Most of these we placed ourselves. But there's one that's different. She put
+        it there before the end. Did it herself.
+      - Dr. Voss. Botanist. From everything I've been able to piece together, she
+        spent most of her time out in the outer zones. Quiet work. Careful.
+      line-delay-ticks: 75
+    - lines:
+      - At the base of her stone she carved something. Not her name. Something else.
+        Something she put there deliberately, I think. Not just out of habit.
+      - I've stood in front of it so many times. I keep thinking I just need the right
+        morning, or the right light, and it'll click. It hasn't.
+      - Maybe it means something to you. Here, she left this near the stone as well.
+      gives-item: VOSS_LEAF
+      line-delay-ticks: 75
+    exchanges: []
+  annika:
+    world: lobby
+    x: -2.5
+    y: 64.0
+    z: 0.5
+    yaw: 180.0
+    display-name: LavenderMadder
+    name-color: GREEN
+    skin-name: LavenderMadder
+    skin-value: ewogICJ0aW1lc3RhbXAiIDogMTc3ODgxOTE3NDU0MiwKICAicHJvZmlsZUlkIiA6ICJmYTczMzBkMmFmOTk0OGMzYjcyZDI1ZmM5YmU1NDBmNSIsCiAgInByb2ZpbGVOYW1lIiA6ICJMYXZlbmRlck1hZGRlciIsCiAgInNpZ25hdHVyZVJlcXVpcmVkIiA6IHRydWUsCiAgInRleHR1cmVzIiA6IHsKICAgICJTS0lOIiA6IHsKICAgICAgInVybCIgOiAiaHR0cDovL3RleHR1cmVzLm1pbmVjcmFmdC5uZXQvdGV4dHVyZS84YTZiNzFkNzQ2NDM3MjRiZmQ1MjNkMTg5YzczODE2ZmJkMTM1NGY4MDkyODA1MWRhZDI3NjYzMzQ1MzM0ZDdlIgogICAgfQogIH0KfQ==
+    skin-signature: wAAF/r2bAckaO7X44hzjBJWt5PA4iEt+usnqGUytiVE4im4qvQiCPsjCSGB30/7exh6dTHxTdJ8ZGwZ9iVel8+gPej1XonYTrtTHZRiQsafXBSe7NMsKVOjB5q8CDSouhbZpzGsjNcs2itcMyyyjbKod6yLHf9grAWgGOf25kr2BEEKrpfnndgY3cZ/yZWwBm8NND9wtb8pVRUkAccw+dqMXPLq7r+rHwGFPDuirlgdAcRJGCXCHo/MOTy0Y8X19V5uRAVjWHVvwPNZCF/xxrM0+6+kSdho6bVEBK9SA5rAIODNyzzsKJjgcn3ekmuN/mu3On2oLYgJJCn2oanC1yiSj3bJZXbbjL2Lw82MJfl2IX5S0TyCS+tIHlC2zNXQIWeIU74Dxm6VHWaVI5fta70l9k+vdqqC3sR2TPBJGdp3xY/czbs+y3/VJTT37MKVzDFYwNw2LtrOQXKn5jQx6ssSJJdknuEPeWoqAtH5PRkpJWfoc1s/jex5WtD1jMwEYPfHJ7WoHqTtE8sakhfHOf7v+E4a5EUEST+85shaABgEDVUHRjDDHEIoPyCy7dBdpGm/9EK8QdotI4eaCo+WocUQXaC+Su1vXV666BQGU8abv1XUoQuDKLXGq6YRhGY6E0CGEBvww7pjeDyTVMJ2te5EnKLRYvBoYFWOrQ0Zb1+o=
+    stages:
+    - lines:
+      - Oh thank god, someone new. Seriously, go walk the outer roads, nobody else
+        here will, and I have been through every inch of this place. I am about to
+        start giving myself homework.
+      - There's a truck near the church wall, passenger side's unlocked. Someone left
+        things in the cab, I went through all of it, couldn't make sense of any of
+        it, but it's there.
+      - Truck bed's packed with rubble too. Couldn't shift it on my own. Take this,
+        it's been through some things but it'll do the job.
+      - Maybe you'll clock something I didn't. I really hope you do.
+      gives-item: EDEN_SHOVEL
+      line-delay-ticks: 55
+    - lines:
+      - The wall's just a wall. What's around it is the point. The truck, the lanterns
+        along the road, the park areas. That's what EDEN actually left behind.
+      - They weren't subtle about it, from what I can tell. It's all just sitting
+        there in the open. You just have to know you're looking.
+      - If you're heading to the border towers, watch the broken glass. It gets dark
+        fast once you're inside. I learned that the unpleasant way.
+      line-delay-ticks: 55
+    exchanges: []
+  denmar:
+    world: lobby
+    x: 6.5
+    y: 64.0
+    z: 0.5
+    yaw: 270.0
+    display-name: TheyCallMeSu
+    name-color: RED
+    skin-name: TheyCallMeSu
+    skin-value: ewogICJ0aW1lc3RhbXAiIDogMTc3ODgxOTE0NzQxNiwKICAicHJvZmlsZUlkIiA6ICIzNDRjMmUwYjUxNTk0ZDQ3YTkxNDk5MDk2NzhkYjk1YSIsCiAgInByb2ZpbGVOYW1lIiA6ICJUaGV5Q2FsbE1lU3UiLAogICJzaWduYXR1cmVSZXF1aXJlZCIgOiB0cnVlLAogICJ0ZXh0dXJlcyIgOiB7CiAgICAiU0tJTiIgOiB7CiAgICAgICJ1cmwiIDogImh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvZDllMjQyNWZiOTZmYjJmNzcyZWYyMzlmYzNjNjk3ZDM0YmIxYmM3MmY1ZjU0NzIxODNmYzQ1YTgyMjI3YmRhZSIsCiAgICAgICJtZXRhZGF0YSIgOiB7CiAgICAgICAgIm1vZGVsIiA6ICJzbGltIgogICAgICB9CiAgICB9LAogICAgIkNBUEUiIDogewogICAgICAidXJsIiA6ICJodHRwOi8vdGV4dHVyZXMubWluZWNyYWZ0Lm5ldC90ZXh0dXJlL2NkOWQ4MmFiMTdmZDkyMDIyZGJkNGE4NmNkZTRjMzgyYTc1NDBlMTE3ZmFlN2I5YTI4NTM2NTg1MDVhODA2MjUiCiAgICB9CiAgfQp9
+    skin-signature: SCEpqJKHvf+2Tc3D4lVxxADOOwEbopqCO+V4E9o/fSC7i9ZB7F778Eacqu9pcHxMbMBpGg8O9rNhUcvE5nSxJQXQOPUSsQgJqL5PRJQ0ioSc0ixH/nrJToQsKtx3zwMwTtNIt7wmzU4PVth3Z81lcjus3yTZ0DIHCFoBXPPtOM5nf4gJNFe5byEB7WvB5FS0iCSqBsNeB+/E7wN9jncR1yKcQOSR2YVBOttYAyBxxU6xYQOrZukeV/J8b2QYlFsq3UUDJCP5oToa+jjQCb44ZemYoOeuldRcqE2wFLkgL+DsL0ovIAOqeS6p/g882/KEQk3uawHtIXSOS//iuOpORGVSbiCd1Xl4V9X8l2z/mpN2AxAgirxu3fdJVqdraUYIvsXVivEXbgw7fUeU1J3rBezqfs6+1s8hvJtgdEiSoIksWXLpbWAwY41F5nGOZID8CRgsfvBGmHSG/MLrYa+eAdlBgZvoOOzm9Zw6cOWY4/FWg/+zp4drDcGHWPJzrehfAIm7DhmlG1ozrUJnp4YaBJhJQrf2aGZ3bew8IQh9apia/MEtthDZ+H4EMFfYg3W92is7u5rw9ZJGRU/KWhLKuTZj0OoxGPi3fhywQGLOzWWkzEKWCIU6JmSfp5s41vyCA0qTyTyduPoa/jiviGhlHOU2wa0Sx1ok7VO2jNgw1A4=
+    stages:
+    - lines:
+      - South border tower. I got up most of the way, further than I probably should
+        have, given what the floors are like up there.
+      - Someone put ladders up the south side. Should get you as high as you need.
+      - There's cobblestone across the entrance at the very top. Always has been.
+        Take this, should be enough to get through whatever's in the way.
+      gives-item: EDEN_PICKAXE
+      line-delay-ticks: 90
+    - lines:
+      - You make it up there?
+      line-delay-ticks: 90
+    exchanges: []
+  laurenz:
+    world: lobby
+    x: 8.5
+    y: 64.0
+    z: 0.5
+    yaw: 180.0
+    display-name: Golimarr
+    name-color: AQUA
+    skin-name: Golimarr
+    skin-value: ewogICJ0aW1lc3RhbXAiIDogMTc3ODgxOTEzMzk5NywKICAicHJvZmlsZUlkIiA6ICI3MTViNmNlZThkMGY0YTU2YTJkMTg4ZjkxMWY5OGU4YSIsCiAgInByb2ZpbGVOYW1lIiA6ICJHb2xpbWFyciIsCiAgInNpZ25hdHVyZVJlcXVpcmVkIiA6IHRydWUsCiAgInRleHR1cmVzIiA6IHsKICAgICJTS0lOIiA6IHsKICAgICAgInVybCIgOiAiaHR0cDovL3RleHR1cmVzLm1pbmVjcmFmdC5uZXQvdGV4dHVyZS84MWE0OTFkZDY4OWY3OWE3MmQ2NWE1YTNiYmE5NzJjM2U1MWM0MTNkM2YxZDUxNjM5ODllYTE4OGY4OGViMTc0IiwKICAgICAgIm1ldGFkYXRhIiA6IHsKICAgICAgICAibW9kZWwiIDogInNsaW0iCiAgICAgIH0KICAgIH0KICB9Cn0=
+    skin-signature: FK5mgZiaTWzDwfioMqSgPkOgm6oyFABYkXBrd1cRbqnIP6VFWY7h3QIpyYF9Qhh4Zcjhut6/TUYvkNfmMBSF5DYZq3E0g3uaVGZhzmGPJkShizJIwozl2xKo/nRrBD8I64uwB7MlcYoWnr3AWB1xVnOm5XQs3hILb2uBGkhgWBy0KyRMnKb5pl9oa+Mb1x/w4w4v/Kwfvn/3/a0e36hgRWBb2MiOwE9MTU/ZSYy3pVOmzzTeLQNyBShZkbu5IrEx/0F8rUUOCXzozxtEfW/YmN3mAUebUd2ioUfNeLhZG55N8jSE4Jvyvcz3mB1h0OtM0X+vOzQxevT/9uwI5lsdXf0pzGhcFD77ztkjelVGRZ/oyD+C1LoekKc6PY95FcZsIG3ZLVkFNN2HQ1bqtw5Sqd/mXFg/4QrdnKM+etjl4dvYrt/0fiH+oNr9VFwVgCjPGecQd9BITYBC17AC9oXZUYcOMZgnkYkkS2efALmVOLF4RUaIgyVnbCFVmUpk5a8hfLfLMKh9LzGSabspikxueYlcIR27iFH+9dCAVPzRYFDU8pn6sp3ZSeUMPsHXHdO18qrRD+6K3t5P02Y9HeyG3DLhRqbro0pnWcEE+smlULVUTtl/who8WEPT72jAvjb+mJI1jcjo9TxgLfM5ATelKMqQVbX4xs+RuzByOENlcuM=
+    stages:
+    - lines:
+      - The bunker. All the way down. That's where the answer is, if it's anywhere.
+      - There's a pressurized door at the bottom, we found it in the first week, never
+        got it open. Never figured out what it actually needed.
+      - Orin's lab is behind it. He was the physicist, the one who designed the whole
+        thing from the ground up. If the sequence order is written down somewhere,
+        it's in there.
+      line-delay-ticks: 70
+    - lines:
+      - The door panel takes a three-part sequence. We got that far. What goes in
+        it, what order it runs. That we don't have.
+      - Voss, Reyes, Park. They each left something on the surface. Those are the
+        three inputs. That much we know.
+      - The order is in Orin's notes. Which are behind the door that needs the sequence
+        to open. I know how that sounds.
+      line-delay-ticks: 70
+    exchanges:
+    - id: laurenz_wave
+      trigger-condition: has-two-clues
+      skip-if-has-item: PARK_WAVE
+      gives-item: PARK_WAVE
+      one-time: true
+      lines:
+      - Two of them. You're further along than most. Park was the communications lead,
+        her whole thing was water, continuity, flow.
+      - Take this, in case you can't make it to the tower yourself.
+      - Don't ask me about the order. That's Orin's half. Whatever we know stops here.
+  cj:
+    world: lobby
+    x: -4.5
+    y: 64.0
+    z: 0.5
+    yaw: 90.0
+    display-name: KingTutan
+    name-color: WHITE
+    skin-name: KingTutan
+    skin-value: ewogICJ0aW1lc3RhbXAiIDogMTc3ODgxOTE2MzM1OCwKICAicHJvZmlsZUlkIiA6ICJhNWFlNGFiYjQ2NWI0NWIwYjA5NTY2Y2ViOGU4MzA2NSIsCiAgInByb2ZpbGVOYW1lIiA6ICJLaW5nVHV0YW4iLAogICJzaWduYXR1cmVSZXF1aXJlZCIgOiB0cnVlLAogICJ0ZXh0dXJlcyIgOiB7CiAgICAiU0tJTiIgOiB7CiAgICAgICJ1cmwiIDogImh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvZmU3YzExMTI5YWY2YjRhNDdiYTIyNTI5YTIzYjIxMmMwOWYyZGRhNTJmZjZmNTEzZjM5NWM1MWNhYzFiMmU1YiIKICAgIH0sCiAgICAiQ0FQRSIgOiB7CiAgICAgICJ1cmwiIDogImh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvZGJjMjFlMjIyNTI4ZTMwZGM4ODQ0NTMxNGY3YmU2ZmYxMmQzYWVlYmMzYzE5MjA1NGZiYTdlM2IzZjhjNzdiMSIKICAgIH0KICB9Cn0=
+    skin-signature: sMU0cmpri+MHR1/mlkeC8GXcrGatmOAPuawisuV9u6EnzcTCvXI915uuolq1w2ZV2k8I812P+krss9GHkjg9PIXE5YVXgpZbukEiIrenHcL0d9W4b2ltEQ57Ihvw/IFVc9B/ugOLz+E84PCbbXVwWRNL5rFk6UyfLCcefp1JyAnEm4zwMbM3iyvGaxNp9RMUOsKBYrZQy2Z7fuCQ1qRfkcPDqxiT8kdh4eIOznoAJWRZ4WZZTr9kNQOMFTfwXDrAzhDWyiMpbyJbSk2MEKS3UhJjA0Pi8LOiJ8KbnuB7rk39rTtFxvN4dpCXPNT8SyJ5BGD5tVWUpPSri0KwRwTBQxPHmIhb8Uc/4Q0U3xQdZd/88IbA8UaKsw+z3grhSGBPB1L1l+b7BLPSwJ7TSzizu8IpHCiBiI1gKEBUT2/mrs9iQ1hZNTzQEAsBqgzcIErzVD1H05gwvoPYD9qLT3Uuyzmf9VdDXV7oqZbvWcIugXxreGc8a80DDTQfoVQF0DElqe7YD6xlf2NHk1Uilj0Kk76HMTAPhUvmJirpYgUbeGzW0oBkj8EBgtDDHthgTjruz4q2hzTpcLP9KAob0pTxHuX3bPdYiqfvRjt6X2yTIEQPIvbk6e4SnYHm4ADaVBMDNyZo8yGbacB3xhAsJP7yxnsHYsetDFuvt54u8WnOTe8=
+    stages:
+    - lines:
+      - Oh! New person! Welcome. Don't drink from the green park water, and the Toyota
+        Pack is friendly but they will absolutely steal your food, I cannot stress
+        that enough.
+      - I'm CJ. I built most of this camp. The others helped emotionally, which counts
+        for something. I think.
+      - You're here about the portal thing, right? Of course you are. Everyone is.
+      line-delay-ticks: 60
+    - lines:
+      - I spent two days on that truck by the church wall. Engine's completely dead,
+        wouldn't turn over at all, but I went through everything in the cab.
+      - There's a tag hanging on the dashboard. I left it where it was because it
+        just felt like it should stay there. I don't know how to explain that better.
+      - You can tell when something meant something to someone. Even now. Even like
+        this.
+      line-delay-ticks: 60
+    exchanges:
+    - id: cj_flame
+      requires-item: REYES_DOGTAG
+      gives-item: REYES_FLAME
+      one-time: true
+      lines:
+      - Wait. Is that Reyes's tag? That's Reyes's tag. Here, let me hold onto this.
+      - Fire charge, glove box. I pulled it out, couldn't figure out what it had to
+        do with anything, put it back. But it's connected, I'm sure of it.
+      - Go figure it out. I clearly wasn't going to get there on my own.
+  projectramen:
+    world: lobby
+    x: 0.5
+    y: 64.0
+    z: 0.5
+    yaw: 180.0
+    display-name: ProjectRamen
+    name-color: YELLOW
+    skin-name: ProjectRamen
+    click-sound: storytime:npc.projectramen.skinniest_jackson
+    skin-value: ewogICJ0aW1lc3RhbXAiIDogMTc3ODkwNjcxNjkwNywKICAicHJvZmlsZUlkIiA6ICI2ZWNmNWMxYjI4ZDk0ZmMwYWZjNTE1ZTQwYjRlYjYzOCIsCiAgInByb2ZpbGVOYW1lIiA6ICJQcm9qZWN0UmFtZW4iLAogICJzaWduYXR1cmVSZXF1aXJlZCIgOiB0cnVlLAogICJ0ZXh0dXJlcyIgOiB7CiAgICAiU0tJTiIgOiB7CiAgICAgICJ1cmwiIDogImh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvZTIwZjg2MGQyMTI5Y2Y3NzAzNTMwYzM0MjRmZTBlNGNjNGY4ZDA2N2QzY2M4ZjlmN2UxZjYzMzRlMTQ5MGM1ZiIKICAgIH0KICB9Cn0=
+    skin-signature: HjG8hL1vxbpJNAto25XJGi9Cyde05GWNuL4P9JvqWS71bLnPz7meTpRTvCPIkTo4sDZbz/CZUB2+fkwKhF9kvzMpKAJj1hJzmnfzG3wiIr6VUE/46jH4VAdkatiZkcDhf++LjvQ2yNcJhSwSiQigR6wknyG1t4TDFtA3RYvbpKt6Kacs0sX7OHKIQDX3IfLcYcyD0KXuXIActmVDX0DO+55i//3x1HEVzTfG8+7A64l8PqqZX5ffnnGqS7iuGctriij9EAb2yGnP8dIvLCN57VYzwpPBJ9mYp7wJl0p+BiCpLRNmZ+zbQkBW/pYiPgiT/JdLdIv0FyHQr7AWcWZQlY75cvob9jU+Ft6MpSsxhXyToBpmVnwPkNe2WnmTYFMU1gH1R1KW92bU9k3c5DWddKBss6/+kvugiXrYW0ZwDszhOpS+PMUTYxeXlpKWYKRDwt+vXKczgJwc6RvUA89gaa8KiOHaL9p01kICstYo7dPg2agzdURSyvkuJ8vhOmOyq9NYNFOFm+Fmt0L/8Oqt2SNLi6vZEdVmuaJFq7+I3psQR/Hb7H/44MWUptcZrmD6/CQOSKvmeSJx7EXntPYBEma1MsrA8vVDdpRYaxXkHYXzbavDnhL4oK4XoAprwh/8yRWir3UWt33oHPEHtwgF/j/1RD97L6LcCPbw69ePrD8=
+    stages:
+    - lines:
+      - THE SKINNIEST JACKSON!
+      line-delay-ticks: 60
+  jaymar:
+    world: lobby
+    x: 0.5
+    y: 64.0
+    z: 0.5
+    yaw: 180.0
+    display-name: Jaymar2
+    name-color: GOLD
+    skin-name: Jaymar2
+    skin-value: ewogICJ0aW1lc3RhbXAiIDogMTc3OTEzOTczMzI0MywKICAicHJvZmlsZUlkIiA6ICIzNzc0MzZiNDkzN2U0ZWJiYTc0ZTNjODFhYTViM2Q4YSIsCiAgInByb2ZpbGVOYW1lIiA6ICJKYXltYXIyIiwKICAic2lnbmF0dXJlUmVxdWlyZWQiIDogdHJ1ZSwKICAidGV4dHVyZXMiIDogewogICAgIlNLSU4iIDogewogICAgICAidXJsIiA6ICJodHRwOi8vdGV4dHVyZXMubWluZWNyYWZ0Lm5ldC90ZXh0dXJlL2MyNWM5NGZlYWQzNTc1NTA0N2NiZGUxYWU0ZTFhOGViODE2MTEwNzhiMDNkMThhZTI2MWZkOTc0OWJiNjFkYzIiCiAgICB9CiAgfQp9
+    skin-signature: N66BLB5ru/V4toV28WNl8NJbmLYDy1JSIEH/+Rt20u/VbJuS4HHucZdyWC/w+UBYXIMcuLo0Zf3j5yvLy53IszMNyaSiFpKJu5O4Tu524WhxpLLVOA9esNZrZNFgwWOM6x/EldARLSWDc8VkUfDHb4ll6/4rQsNL8aAg1oILRgGYeYQsTxoJlFoNDlBIAWyRlxFQ6jGhV/b7Epf0BwiciYbEJuaAN+NbZZKlv/7DeeOb5IkTcaR0veDkccM1S9NNH9siHkjww+t8RBOWwaFXjuL3ZcM2lT0qz/nPdyYqTMPsYWMtm+v9Jq0+ukewqblhN+I1rJ6jZ4pdF7cugl9GxUWA5cgS2iZoS6kg+4fxeiZVHFpRw3UYn7brl0HppmT9Xetu/C7zxqf3VuFH2fzvdz8H78m8IkHy5RKhPe2XhSCuwN3629G+EJayJAqLkCHAoBjBB+zRXzkbIEvWNLHRytkXSa5wMnEOsiKLg8rwLi6pJW5eMa3lL211MFQEQVkJbjhbkpUMEvKuhmdg9vfZBDz9OKUT7/jvhXGS0oxlP8dHEwepy4AIht0Xvb6E21k36od3ldJpkWi0Wws0+McRRvzJWCv4uAKjwDZYJOsVUMurhscNPjE0A9WONWTrjsLfOlnpQFrDEjqWLjiumI+Y+N8wrJnlvlzcbr9JLqpN1bg=
+    stages:
+    - lines:
+      - Do you want to play League of Legends?
+  nisha:
+    world: lobby
+    x: 0.5
+    y: 64.0
+    z: 0.5
+    yaw: 180.0
+    display-name: nishaaptl
+    name-color: AQUA
+    skin-name: nishaptl
+    skin-value: ewogICJ0aW1lc3RhbXAiIDogMTc3ODk2Mjk2ODE2OCwKICAicHJvZmlsZUlkIiA6ICI1MmYyZWRhZmQ2MTc0Y2ZhOTg4NmRmZjEwMGU3NDYzZiIsCiAgInByb2ZpbGVOYW1lIiA6ICJuaXNoYXB0bCIsCiAgInNpZ25hdHVyZVJlcXVpcmVkIiA6IHRydWUsCiAgInRleHR1cmVzIiA6IHsKICAgICJTS0lOIiA6IHsKICAgICAgInVybCIgOiAiaHR0cDovL3RleHR1cmVzLm1pbmVjcmFmdC5uZXQvdGV4dHVyZS84NTQ3YmYzNTVmNmExMTE5YmZhNjAwNDMyYjExMTJlODM4ZDE2YzY4NWE1YWYxMTViMzM2MTNiNjgzYzgzOGQ3IiwKICAgICAgIm1ldGFkYXRhIiA6IHsKICAgICAgICAibW9kZWwiIDogInNsaW0iCiAgICAgIH0KICAgIH0KICB9Cn0=
+    skin-signature: QLzlSGXCyKwvIZfB+Q1txpmWbptWnN667Yd2597XX8ECOrYVb4cvOuMr3tuP46Fb/kCidGGjYruWAiQfNmmjHwQJBwiDyRgth7Y7PYowiGhZohSTaKHjNPWVVggRQbeXD9FjjcV0hQrSwAXJIZ/Y3bcVDBtwMgjMflJoIUO1xRgPb22u468FfsKlgTz7p/WYNifhfvcA6bAV9Zrv6QNlMAUNPv+7aZJPQg0H7Tflg4++lLEPv7SDJTc5Q4v0MTdEHwkys6+GoT8RI+feX836QWd1pQIaycEBqF+o31SUydlcSFO+wAVzmQSTbPGSxV6tdW9ROwfHT4INDRUL5Jh8AumvfJ+85/dbI6q9orEbt+RIOlRFwnzt0pnwjkYt/gh70s23nckxVgFyCdYbsRfHIvm6tfncBJ0LUX/QEFlsndHjEE7T8H1Xtk0exOKSfIuXXASe7YfPxvLVnptmPd0JktcLSugVoyC4btmD4hxqGono2t7hRUfuAGC30BODw/7CmL0zhUeCxdj+MpAV8DgMVAeXHXtKrfC1CBvX2C4p7b27EpBa5iF9Yo/6ZmNZ5SMhM30pNcM1BqX0zzfv0XeJlF8Ag/tJvVcQmknhwy7X7GA1BTrQLXBZU4cE4Sf0zjTbHoevV5ZaLbyhiQWuht4DdDb/3PsXre0jMuI7/nM/Dps=
+    stages:
+    - lines:
+      - I wonder where TheyCallMeSu is...
+      - I wonder where LavenderMadder is...
+      random: true
+      line-delay-ticks: 70
+    exchanges: []

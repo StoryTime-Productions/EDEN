@@ -1,0 +1,11 @@
+name: ${NAME}
+version: ${VERSION}
+main: ${PACKAGE}.Eden
+api-version: '1.21'
+description: Lobby narrative engine for The Threshold — handles NPCs, dialogue, custom items, puzzle state, and ambient sound.
+
+commands:
+  eden:
+    description: EDEN admin command
+    usage: /eden <reload|setnpc <id>|spawnnpcs|puzzle <player>>
+    permission: eden.admin
